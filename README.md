@@ -2,31 +2,29 @@
 
 GTC Go 的 MCP 服务。通过本地 stdio 查询账户和交易数据，也可以准备资金及交易表单，由用户在 GTC 网页确认。项目由社区维护。
 
-## 运行
+## 快速开始
 
-需要 Node.js 22 或更新版本。发布前可从源码构建，或使用已打包的 tarball。
+需要 Node.js 22 或更新版本。下面的示例使用已发布的 `@devdengchao/gtc-fx-mcp@0.1.0`。 [npm 包](https://www.npmjs.com/package/@devdengchao/gtc-fx-mcp/v/0.1.0)
+
+在使用 MCP 的项目目录运行以下命令，确认输出 `0.1.0`。
 
 ```sh
-npm ci
-npm run build
-node dist/cli.js --version
+npx -y @devdengchao/gtc-fx-mcp@0.1.0 --version
 ```
 
-通用 MCP 客户端配置示例。将路径替换为实际的构建文件路径。
+在 MCP 客户端添加以下配置。示例使用浏览器模式，登录步骤见下方。
 
 ```json
 {
   "mcpServers": {
     "gtc-go": {
-      "command": "node",
-      "args": ["/absolute/path/to/gtc-fx-mcp/dist/cli.js"],
+      "command": "npx",
+      "args": ["-y", "@devdengchao/gtc-fx-mcp@0.1.0"],
       "env": { "GTC_AUTH_MODE": "browser" }
     }
   }
 }
 ```
-
-安装发行包后，命令可以直接使用 `gtc-fx-mcp`。npm 正式发布后，也可将 `command` 设置为 `npx` 并把 `args` 设置为 `["-y", "@devdengchao/gtc-fx-mcp@0.1.0"]`。
 
 ## 授权模式
 
@@ -91,7 +89,21 @@ $env:GTC_AUTH_MODE = 'session'
 
 用 `gtc_action_status` 按 `actionId` 查看匹配的回执。`accepted` 表示 GTC 接口已受理。对于外部支付渠道、参数变动、连接中断或无法关联的回执，使用 GTC 资金流水或订单核对。在网页取消操作或对账后，可用 `gtc_release_action` 释放当前准备。每个 MCP 进程保留一笔待处理操作。
 
-## 验证与发行
+## 开发与发行
+
+### 从源码运行
+
+在本仓库构建并验证本地 CLI。
+
+```sh
+npm ci
+npm run build
+node dist/cli.js --version
+```
+
+在 MCP 客户端测试本地构建时，将 `command` 设为 `node`，将 `args` 设为 `["/absolute/path/to/gtc-fx-mcp/dist/cli.js"]`，其中路径使用实际的构建文件。
+
+### 验证与发行
 
 ```sh
 npm test
@@ -101,6 +113,6 @@ npm pack
 
 CI 在 Node.js 22 和 24 执行测试，并从 tarball 安装后验证两种模式的 MCP stdio 初始化和工具调用。资金写入使用本地模拟回执验收，真实资金通道和券商模拟账户交易验收单独记录。
 
-建立目标 GitHub 仓库后推送 `main`，核对 CI、确认包名及发布权限，再将已验证的 tarball 发布到 npm。
+发布新版本时，更新包版本和快速开始示例中的版本号。完成本地打包与安装验证后，将对应提交推送到 `main`，核对 GitHub CI，再把已验证的 tarball 发布到 npm。
 
 - [GTC Go 请求目录](docs/requests.md)
