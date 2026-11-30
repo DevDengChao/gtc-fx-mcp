@@ -1,0 +1,44 @@
+{
+  "name": "@devdengchao/gtc-fx-mcp",
+  "version": "0.1.0",
+  "description": "An MCP server for GTC Go account queries and browser-confirmed actions",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DevDengChao/gtc-fx-mcp.git"
+  },
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "gtc-fx-mcp": "./dist/cli.js"
+  },
+  "files": [
+    "dist/",
+    "docs/requests.md"
+  ],
+  "keywords": [
+    "mcp",
+    "gtc-go",
+    "gtcfx"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^22.0.0",
+    "jsdom": "^28.1.0",
+    "typescript": "^5.9.3"
+  }
+}

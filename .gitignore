@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.har
+*.trace
+.env
+.env.*
+*.pem
+*.key
+npm-debug.log*
